@@ -1,0 +1,31 @@
+# App Policies
+
+개인 앱들의 개인정보처리방침·약관을 모아 두는 정적 사이트.
+GitHub Pages로 호스팅합니다 (`.github/workflows/pages.yml`, main에 push하면 자동 배포).
+Cloudflare Workers용 설정(`wrangler.jsonc`)도 있어 그쪽으로 옮길 수도 있습니다.
+링크는 모두 상대 경로로 써야 합니다 (Pages 주소가 `/app-policies/` 아래라서).
+
+## 구조
+```
+public/
+  index.html               앱 목록
+  assets/style.css         공통 스타일 (라이트/다크)
+  404.html
+  <앱>/privacy/index.html  앱별 개인정보처리방침 (영어 + 한국어 한 페이지)
+```
+주소는 폴더 그대로: `/wanted/privacy/`
+
+## 새 앱 추가
+1. `public/wanted/privacy/index.html`을 `public/<새앱>/privacy/index.html`로 복사
+2. 앱 이름, 수집 항목 표, 사용하는 서비스, 삭제 방법, 최종 수정일을 앱에 맞게 수정
+3. `public/index.html` 목록에 링크 추가
+4. 배포 후 Play Console(앱 콘텐츠 → 개인정보처리방침)과 앱 안 링크에 주소 입력
+
+## 정책을 고칠 때
+- 맨 위 `Last updated / 최종 수정일` 날짜를 바꾸고, 영어·한국어를 같이 고칩니다.
+- 수집 항목이 바뀌면 Play Console 데이터 보안 양식도 같이 맞춥니다.
+
+## 배포
+- GitHub Pages: `git push` 하면 Actions가 `public/`을 배포합니다.
+- 로컬 미리보기: `npm install` 후 `npm run dev` → http://localhost:8787
+- (선택) Cloudflare Workers: `npx wrangler login` 후 `npm run deploy`

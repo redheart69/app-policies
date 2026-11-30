@@ -1,0 +1,11 @@
+{
+  // 정적 파일만 배포하는 Cloudflare Workers (스크립트 없음)
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "app-policies",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
