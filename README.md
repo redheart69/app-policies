@@ -12,6 +12,7 @@ public/
   index.html               홈 (짧은 소개 + 타일 모션, 한국어·영어 전환)
   apps/index.html          앱 목록
   favicon.svg
+  app-ads.txt              AdMob 판매자 인증 (Play 스토어 웹사이트가 logan84.com이라 루트에 있어야 함)
   assets/style.css         공통 스타일 (라이트/다크)
   assets/home.css          홈·앱 목록 스타일 (모션 포함, prefers-reduced-motion 대응)
   assets/lang.js           언어 전환 버튼
