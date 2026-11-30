@@ -1,0 +1,67 @@
+/* 홈페이지 전용 스타일 (색상 토큰은 style.css의 :root 사용) */
+.home main { max-width: 880px; padding-top: 20px; }
+
+/* 언어 전환: <html data-lang="ko|en"> 에 맞는 쪽만 표시 */
+html[data-lang="ko"] .en,
+html[data-lang="en"] .ko { display: none !important; }
+
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 8px 0 24px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem;
+}
+.brand img { width: 28px; height: 28px; }
+.top nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.top nav a {
+  color: var(--muted); text-decoration: none; font-size: .92rem;
+  padding: 6px 10px; border-radius: 8px;
+}
+.top nav a:hover { color: var(--text); background: var(--soft); }
+.lang-toggle {
+  font: inherit; font-size: .85rem; cursor: pointer;
+  color: var(--text); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; margin-left: 4px;
+}
+.lang-toggle:hover { background: var(--soft); }
+
+.hero { padding: 40px 0 24px; }
+.hero .hello { color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.25; margin: 0 0 16px; letter-spacing: -.01em; }
+.hero p.lead { color: var(--muted); font-size: 1.08rem; max-width: 36em; margin: 0; }
+
+.section-title { font-size: 1.25rem; margin: 56px 0 16px; padding: 0; }
+
+.app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.app-card {
+  display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+  background: var(--bg);
+}
+.app-head { display: flex; align-items: center; gap: 14px; }
+.app-head img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+.app-head h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.app-head .platform { color: var(--muted); font-size: .85rem; }
+.app-card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
+.app-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-block; text-decoration: none; font-size: .9rem; font-weight: 600;
+  padding: 7px 14px; border-radius: 10px; border: 1px solid var(--line); color: var(--text);
+}
+.btn:hover { background: var(--soft); }
+.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.btn.primary:hover { opacity: .88; background: var(--text); }
+
+.app-card.soon {
+  border-style: dashed; background: transparent; justify-content: center;
+  align-items: center; text-align: center; min-height: 120px;
+}
+.app-card.soon p { flex: none; }
+
+.about p { max-width: 40em; }
+.contact a { font-weight: 600; }
+
+.home footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.home footer a { color: var(--muted); }

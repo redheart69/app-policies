@@ -1,21 +1,112 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Policies</title>
+<title>Logan — 1인 앱 개발자</title>
+<meta name="description" content="작고 재미있는 앱을 만드는 1인 개발자 Logan의 홈페이지입니다. / Home of Logan, an independent app developer.">
+<link rel="canonical" href="https://logan84.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://logan84.com/">
+<meta property="og:title" content="Logan — 1인 앱 개발자">
+<meta property="og:description" content="작고 재미있는 앱을 만드는 1인 개발자 Logan의 홈페이지입니다.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>
+  // 저장된 선택 → 브라우저 언어 순으로 표시 언어 결정 (스크립트가 없으면 한국어)
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') l = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+  })();
+</script>
 </head>
-<body>
+<body class="home">
 <main>
-  <h1>App Policies</h1>
-  <p class="meta">개인 개발자가 제공하는 앱의 정책 문서 / Policies for apps by an individual developer</p>
-  <ul class="apps">
-    <li>
-      <strong>Wanted Poster (현상수배 포스터)</strong>
-      <a href="wanted/privacy/">Privacy Policy · 개인정보처리방침</a>
-    </li>
-  </ul>
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="">Logan</a>
+    <nav>
+      <a href="#apps"><span class="ko">앱</span><span class="en">Apps</span></a>
+      <a href="#about"><span class="ko">소개</span><span class="en">About</span></a>
+      <a href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
+      <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Change language">
+        <span class="ko">EN</span><span class="en">한국어</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="hello"><span class="ko">안녕하세요, Logan입니다.</span><span class="en">Hi, I'm Logan.</span></p>
+    <h1>
+      <span class="ko">일상에 작은 재미를 더하는<br>앱을 만듭니다.</span>
+      <span class="en">I make small apps<br>that add a bit of fun to your day.</span>
+    </h1>
+    <p class="lead">
+      <span class="ko">기획부터 디자인, 개발, 운영까지 혼자 하는 1인 개발자입니다. 가볍게 쓰고, 오래 즐길 수 있는 앱을 목표로 합니다.</span>
+      <span class="en">I'm an independent developer who plans, designs, builds and runs every app myself. My goal is apps that are light to use and fun to come back to.</span>
+    </p>
+  </section>
+
+  <h2 class="section-title" id="apps"><span class="ko">만든 앱</span><span class="en">Apps</span></h2>
+  <div class="app-grid">
+    <article class="app-card">
+      <div class="app-head">
+        <img src="assets/apps/wanted.png" alt="" width="56" height="56">
+        <div>
+          <h3><span class="ko">현상수배 포스터</span><span class="en">Wanted Poster</span></h3>
+          <div class="platform">Android</div>
+        </div>
+      </div>
+      <p>
+        <span class="ko">사진 한 장으로 현상수배 포스터를 만들고, 매달 열리는 세계 현상금 랭킹에 도전하세요.</span>
+        <span class="en">Turn any photo into a wanted poster and join the monthly world bounty ranking.</span>
+      </p>
+      <div class="app-links">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.noh.km.wanted" rel="noopener">Google Play</a>
+        <a class="btn" href="wanted/privacy/"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a>
+      </div>
+    </article>
+
+    <div class="app-card soon">
+      <p>
+        <span class="ko">다음 앱을 준비하고 있어요.</span>
+        <span class="en">More apps are on the way.</span>
+      </p>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <h2 class="section-title"><span class="ko">소개</span><span class="en">About</span></h2>
+    <p>
+      <span class="ko">아이디어를 빠르게 만들어 보고, 써 주시는 분들의 의견을 들으며 조금씩 다듬어 가는 것을 좋아합니다. 모든 앱은 필요한 정보만 다루고, 각 앱의 개인정보처리방침을 이 사이트에 공개합니다.</span>
+      <span class="en">I like to build ideas quickly and keep polishing them with feedback from the people who use them. Every app handles only the data it needs, and each app's privacy policy is published on this site.</span>
+    </p>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title"><span class="ko">문의</span><span class="en">Contact</span></h2>
+    <p>
+      <span class="ko">앱 사용 중 궁금한 점이나 제안이 있으면 메일로 알려 주세요.</span>
+      <span class="en">Questions or ideas about an app? Send me an email.</span>
+      <br><a href="mailto:shrudah11@gmail.com">shrudah11@gmail.com</a>
+    </p>
+  </section>
+
+  <footer>
+    <span>© 2026 Logan</span>
+    <a href="wanted/privacy/"><span class="ko">현상수배 포스터 개인정보처리방침</span><span class="en">Wanted Poster Privacy Policy</span></a>
+  </footer>
 </main>
+<script>
+  document.getElementById('lang-toggle').addEventListener('click', function () {
+    var l = document.documentElement.getAttribute('data-lang') === 'ko' ? 'en' : 'ko';
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  });
+</script>
 </body>
 </html>
