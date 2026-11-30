@@ -9,10 +9,12 @@ Cloudflare Workers용 설정(`wrangler.jsonc`)도 있어 그쪽으로 옮길 수
 ## 구조
 ```
 public/
-  index.html               홈페이지 (소개, 앱 목록, 문의 / 한국어·영어 전환)
+  index.html               홈 (짧은 소개 + 타일 모션, 한국어·영어 전환)
+  apps/index.html          앱 목록
   favicon.svg
   assets/style.css         공통 스타일 (라이트/다크)
-  assets/home.css          홈페이지 전용 스타일
+  assets/home.css          홈·앱 목록 스타일 (모션 포함, prefers-reduced-motion 대응)
+  assets/lang.js           언어 전환 버튼
   assets/apps/<앱>.png     앱 아이콘 (192px)
   404.html
   <앱>/privacy/index.html  앱별 개인정보처리방침 (영어 + 한국어 한 페이지)
@@ -22,7 +24,7 @@ public/
 ## 새 앱 추가
 1. `public/wanted/privacy/index.html`을 `public/<새앱>/privacy/index.html`로 복사
 2. 앱 이름, 수집 항목 표, 사용하는 서비스, 삭제 방법, 최종 수정일을 앱에 맞게 수정
-3. `public/assets/apps/<새앱>.png` 아이콘을 넣고 `public/index.html`의 앱 카드(`.app-card`)를 복사해 한국어·영어 문구 수정
+3. `public/assets/apps/<새앱>.png` 아이콘을 넣고 `public/apps/index.html`의 앱 카드(`.app-card`)를 복사해 한국어·영어 문구 수정
 4. 배포 후 Play Console(앱 콘텐츠 → 개인정보처리방침)과 앱 안 링크에 주소 입력
 
 ## 정책을 고칠 때

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps — Logan</title>
+<meta name="description" content="Logan이 만든 앱 목록과 각 앱의 개인정보처리방침 / Apps by Logan and their privacy policies.">
+<link rel="canonical" href="https://logan84.com/apps/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/home.css">
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (l !== 'ko' && l !== 'en') l = /^ko\b/i.test(navigator.language || '') ? 'ko' : 'en';
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body class="home">
+<main>
+  <header class="top">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="">Logan</a>
+    <nav>
+      <a href="./" aria-current="page"><span class="ko">앱</span><span class="en">Apps</span></a>
+      <a href="mailto:devlogan84@gmail.com"><span class="ko">문의</span><span class="en">Contact</span></a>
+      <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Change language">
+        <span class="ko">EN</span><span class="en">한국어</span>
+      </button>
+    </nav>
+  </header>
+
+  <section class="page-head">
+    <h1><span class="ko">만든 앱</span><span class="en">Apps</span></h1>
+    <p><span class="ko">지금까지 만든 앱과 각 앱의 개인정보처리방침입니다.</span><span class="en">Apps I've made so far, with each app's privacy policy.</span></p>
+  </section>
+
+  <div class="app-grid">
+    <article class="app-card">
+      <div class="app-head">
+        <img src="../assets/apps/wanted.png" alt="" width="56" height="56">
+        <div>
+          <h2><span class="ko">현상수배 포스터</span><span class="en">Wanted Poster</span></h2>
+          <div class="platform">Android</div>
+        </div>
+      </div>
+      <p>
+        <span class="ko">사진 한 장으로 현상수배 포스터를 만들고, 매달 열리는 세계 현상금 랭킹에 도전하세요.</span>
+        <span class="en">Turn any photo into a wanted poster and join the monthly world bounty ranking.</span>
+      </p>
+      <div class="app-links">
+        <a class="btn small primary" href="https://play.google.com/store/apps/details?id=com.noh.km.wanted" rel="noopener">Google Play</a>
+        <a class="btn small" href="../wanted/privacy/"><span class="ko">개인정보처리방침</span><span class="en">Privacy</span></a>
+      </div>
+    </article>
+
+    <div class="app-card soon">
+      <p><span class="ko">다음 앱을 준비하고 있어요.</span><span class="en">More apps are on the way.</span></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Logan</span>
+    <a href="mailto:devlogan84@gmail.com">devlogan84@gmail.com</a>
+  </footer>
+</main>
+<script src="../assets/lang.js"></script>
+</body>
+</html>
