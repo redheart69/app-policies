@@ -1,10 +1,13 @@
 # logan84.com
 
 개인 홈페이지(소개 + 앱 목록)와 앱별 개인정보처리방침·약관을 모아 두는 정적 사이트.
-주소: https://logan84.com (Cloudflare에서 산 도메인 → GitHub Pages, DNS only)
-GitHub Pages로 호스팅합니다 (`.github/workflows/pages.yml`, main에 push하면 자동 배포).
-Cloudflare Workers용 설정(`wrangler.jsonc`)도 있어 그쪽으로 옮길 수도 있습니다.
-링크는 상대 경로로 씁니다 (`redheart69.github.io/app-policies/` 주소로 열어도 깨지지 않도록).
+주소: https://logan84.com — **Cloudflare Workers**(Worker 이름 `logan84`)로 호스팅합니다.
+도메인·DNS·인증서 모두 Cloudflare이며, `logan84.com`과 `www.logan84.com`은 Worker의 사용자 지정 도메인입니다.
+`src/index.js`가 http → https, www → 루트 도메인으로 301 리디렉트하고 나머지는 `public/` 정적 파일로 응답합니다.
+링크는 상대 경로로 씁니다.
+
+GitHub Pages(`redheart69.github.io/app-policies/`)에도 같은 내용이 push 때마다 배포되지만 사용자 지정 도메인은 뗐습니다
+(GitHub이 logan84.com 인증서를 이틀 넘게 발급하지 못해서 2026-12-02 Workers로 이전).
 
 ## 구조
 ```
@@ -33,6 +36,6 @@ public/
 - 수집 항목이 바뀌면 Play Console 데이터 보안 양식도 같이 맞춥니다.
 
 ## 배포
-- GitHub Pages: `git push` 하면 Actions가 `public/`을 배포합니다.
-- 로컬 미리보기: `npm install` 후 `npm run dev` → http://localhost:8787
-- (선택) Cloudflare Workers: `npx wrangler login` 후 `npm run deploy`
+- 실제 사이트: `npm run deploy` (처음 한 번 `npx wrangler login`, devlogan84 Cloudflare 계정). push만으로는 logan84.com이 바뀌지 않습니다.
+- 로컬 미리보기: `npm install` 후 `npm run dev` → http://localhost:8787 (`.dev.vars`의 `LOCAL_DEV=1`로 리디렉트 생략)
+- `git push`는 GitHub Pages(github.io 사본)만 갱신합니다.

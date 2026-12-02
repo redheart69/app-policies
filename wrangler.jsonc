@@ -1,11 +1,20 @@
 {
-  // 정적 파일만 배포하는 Cloudflare Workers (스크립트 없음)
+  // logan84.com: public/ 정적 파일 + 주소 정리용 작은 스크립트(src/index.js)
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "app-policies",
+  "name": "logan84",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // 모든 요청이 먼저 스크립트를 거쳐야 http/www 리디렉트가 동작함
+    "run_worker_first": true
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "logan84.com", "custom_domain": true },
+    { "pattern": "www.logan84.com", "custom_domain": true }
+  ]
 }
